@@ -25,7 +25,10 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries",
     "Topic :: Software Development :: Testing",
+    "Topic :: Software Development :: Testing :: Acceptance",
+    "Typing :: Typed",
 ]
 dependencies = [
     "pytest>=8.0",
@@ -45,13 +48,14 @@ openfeature = "pytest_openfeature._plugin"
 
 [dependency-groups]
 dev = [
-    "pytest>=8.0",
     "pytest-xdist>=3.0",
-    "openfeature-sdk>=0.7",
     "ruff>=0.6",
     "openfeature-provider-ofrep>=0.2.0",
     "pytest-randomly>=4.1.0",
 ]
+
+[tool.uv]
+exclude-newer = "7 days"
 
 [tool.uv.build-backend]
 module-name = "pytest_openfeature"
