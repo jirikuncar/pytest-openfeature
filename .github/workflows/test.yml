@@ -1,0 +1,56 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Lint
+        run: uvx ruff check src tests
+
+  test:
+    name: py${{ matrix.python }} / pytest${{ matrix.pytest }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.12", "3.13", "3.14"]
+        pytest: ["8", "9"]
+        include:
+          - os: macos-latest
+            python: "3.14"
+            pytest: "9"
+          - os: windows-latest
+            python: "3.14"
+            pytest: "9"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: |
+          uv venv
+          uv pip install "pytest~=${{ matrix.pytest }}.0" pytest-xdist openfeature-sdk
+          uv pip install -e .
+      - name: Test
+        run: uv run --no-sync pytest -v

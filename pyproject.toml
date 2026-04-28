@@ -1,0 +1,83 @@
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[project]
+name = "pytest-openfeature"
+version = "0.1.0"
+description = "Drive pytest configuration from an OpenFeature provider."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Jiri Kuncar" },
+]
+keywords = ["pytest", "openfeature", "feature-flags", "configuration"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "pytest>=8.0",
+    "openfeature-sdk>=0.7",
+]
+
+[project.optional-dependencies]
+xdist = ["pytest-xdist>=3.0"]
+
+[project.urls]
+Homepage = "https://github.com/jirikuncar/pytest-openfeature"
+Issues = "https://github.com/jirikuncar/pytest-openfeature/issues"
+Source = "https://github.com/jirikuncar/pytest-openfeature"
+
+[project.entry-points.pytest11]
+openfeature = "pytest_openfeature._plugin"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-xdist>=3.0",
+    "openfeature-sdk>=0.7",
+    "ruff>=0.6",
+]
+
+[tool.uv.build-backend]
+module-name = "pytest_openfeature"
+module-root = "src"
+source-include = ["tests/**", "DESIGN.md"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+xfail_strict = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",  # pycodestyle / pyflakes
+    "I",            # isort
+    "B",            # bugbear
+    "UP",           # pyupgrade
+    "SIM",          # simplify
+    "RUF",          # ruff-specific
+]
+ignore = [
+    "E501",  # line length (handled by formatter)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
