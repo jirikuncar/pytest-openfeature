@@ -7,7 +7,10 @@ import pytest
 
 def _conftest_with_inmemory(flags: dict[str, dict]) -> str:
     """Generate conftest content that registers an InMemoryProvider."""
-    lines = ["from openfeature.provider.in_memory_provider import InMemoryFlag, InMemoryProvider", ""]
+    lines = [
+        "from openfeature.provider.in_memory_provider import InMemoryFlag, InMemoryProvider",
+        "",
+    ]
     lines.append("def pytest_openfeature_provider(config):")
     lines.append("    flags = {")
     for key, spec in flags.items():
@@ -21,7 +24,9 @@ def _conftest_with_inmemory(flags: dict[str, dict]) -> str:
 
 def test_resolves_int_cli_option(pytester: pytest.Pytester):
     pytester.makeconftest(
-        _conftest_with_inmemory({"random_seed": {"default_variant": "on", "variants": {"on": 12345}}})
+        _conftest_with_inmemory(
+            {"random_seed": {"default_variant": "on", "variants": {"on": 12345}}}
+        )
         + "\n\n"
         + "def pytest_addoption(parser):\n"
         "    parser.addoption('--random-seed', dest='random_seed', type=int, default=0)\n"
@@ -74,7 +79,9 @@ def test_resolves_string_value(pytester: pytest.Pytester):
 
 def test_explicit_cli_overrides_openfeature(pytester: pytest.Pytester):
     pytester.makeconftest(
-        _conftest_with_inmemory({"random_seed": {"default_variant": "on", "variants": {"on": 12345}}})
+        _conftest_with_inmemory(
+            {"random_seed": {"default_variant": "on", "variants": {"on": 12345}}}
+        )
         + "\n\n"
         + "def pytest_addoption(parser):\n"
         "    parser.addoption('--random-seed', dest='random_seed', type=int, default=0)\n"
@@ -100,9 +107,7 @@ def test_explicit_flag_mapping(pytester: pytest.Pytester):
         """
     )
     pytester.makeconftest(
-        _conftest_with_inmemory(
-            {"ci.test_seed": {"default_variant": "on", "variants": {"on": 99}}}
-        )
+        _conftest_with_inmemory({"ci.test_seed": {"default_variant": "on", "variants": {"on": 99}}})
         + "\n\n"
         + "def pytest_addoption(parser):\n"
         "    parser.addoption('--random-seed', dest='random_seed', type=int, default=0)\n"
@@ -125,7 +130,9 @@ def test_auto_resolve_off_skips_unknown_flag(pytester: pytest.Pytester):
         """
     )
     pytester.makeconftest(
-        _conftest_with_inmemory({"random_seed": {"default_variant": "on", "variants": {"on": 12345}}})
+        _conftest_with_inmemory(
+            {"random_seed": {"default_variant": "on", "variants": {"on": 12345}}}
+        )
         + "\n\n"
         + "def pytest_addoption(parser):\n"
         "    parser.addoption('--random-seed', dest='random_seed', type=int, default=7)\n"
@@ -142,7 +149,9 @@ def test_auto_resolve_off_skips_unknown_flag(pytester: pytest.Pytester):
 
 def test_resolution_recorded_in_stash(pytester: pytest.Pytester):
     pytester.makeconftest(
-        _conftest_with_inmemory({"random_seed": {"default_variant": "on", "variants": {"on": 1234}}})
+        _conftest_with_inmemory(
+            {"random_seed": {"default_variant": "on", "variants": {"on": 1234}}}
+        )
         + "\n\n"
         + "def pytest_addoption(parser):\n"
         "    parser.addoption('--random-seed', dest='random_seed', type=int, default=0)\n"
@@ -164,7 +173,9 @@ def test_resolution_recorded_in_stash(pytester: pytest.Pytester):
 
 def test_terminal_header_lists_resolutions(pytester: pytest.Pytester):
     pytester.makeconftest(
-        _conftest_with_inmemory({"random_seed": {"default_variant": "on", "variants": {"on": 1234}}})
+        _conftest_with_inmemory(
+            {"random_seed": {"default_variant": "on", "variants": {"on": 1234}}}
+        )
         + "\n\n"
         + "def pytest_addoption(parser):\n"
         "    parser.addoption('--random-seed', dest='random_seed', type=int, default=0)\n"

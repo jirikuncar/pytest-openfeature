@@ -12,9 +12,7 @@ if TYPE_CHECKING:
 _RESOLUTIONS_KEY = "pytest_openfeature_resolutions"
 
 
-def get_resolution(
-    config: pytest.Config, dest: str
-) -> FlagEvaluationDetails | None:
+def get_resolution(config: pytest.Config, dest: str) -> FlagEvaluationDetails | None:
     """Return the FlagEvaluationDetails for ``dest`` if it was resolved.
 
     ``dest`` is the pytest option name (e.g. ``randomly_seed``), not the

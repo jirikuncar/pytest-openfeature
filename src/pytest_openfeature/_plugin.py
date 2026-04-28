@@ -30,6 +30,7 @@ INJECTED_DESTS_STASH: pytest.StashKey[set[str]] = pytest.StashKey()
 # Hook registration
 # ---------------------------------------------------------------------------
 
+
 def pytest_addhooks(pluginmanager: pytest.PytestPluginManager) -> None:
     from pytest_openfeature import hookspecs
 
@@ -86,6 +87,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
 # Early phase: only runs work if `override_addopts` is enabled.
 # ---------------------------------------------------------------------------
 
+
 @pytest.hookimpl(trylast=True)
 def pytest_load_initial_conftests(
     early_config: pytest.Config,
@@ -129,9 +131,7 @@ def pytest_load_initial_conftests(
     }
 
 
-def _resolve_injected_dests(
-    config: pytest.Config, long_options: set[str]
-) -> set[str]:
+def _resolve_injected_dests(config: pytest.Config, long_options: set[str]) -> set[str]:
     """Map ``--foo-bar`` style names to dests so the main phase can skip them."""
     parser = config._parser  # type: ignore[attr-defined]
     dests: set[str] = set()
@@ -148,6 +148,7 @@ def _resolve_injected_dests(
 # ---------------------------------------------------------------------------
 # Main phase: runs after CLI parsing, before any other plugin's configure.
 # ---------------------------------------------------------------------------
+
 
 @pytest.hookimpl(tryfirst=True)
 def pytest_configure(config: pytest.Config) -> None:
@@ -180,9 +181,7 @@ def pytest_configure(config: pytest.Config) -> None:
     if context is None:
         context = build_context(config)
 
-    resolutions = _resolution.resolve_all(
-        config, context, settings, skip_dests=injected_dests
-    )
+    resolutions = _resolution.resolve_all(config, context, settings, skip_dests=injected_dests)
     _resolution.apply(config, resolutions, settings)
 
     config.stash[RESOLUTIONS_STASH] = resolutions
@@ -194,6 +193,7 @@ def pytest_configure(config: pytest.Config) -> None:
 # ---------------------------------------------------------------------------
 # Reporting
 # ---------------------------------------------------------------------------
+
 
 def pytest_report_header(config: pytest.Config) -> list[str] | None:
     if config.option.verbose < 0:
@@ -219,6 +219,7 @@ def pytest_report_header(config: pytest.Config) -> list[str] | None:
 # ---------------------------------------------------------------------------
 # pytest-xdist integration
 # ---------------------------------------------------------------------------
+
 
 def pytest_configure_node(node: Any) -> None:  # pragma: no cover - xdist only
     """Controller hook: ship resolved values to the worker."""
@@ -282,6 +283,7 @@ def _deserialise(payload: dict[str, dict[str, Any]]):  # pragma: no cover - xdis
 # Fixtures
 # ---------------------------------------------------------------------------
 
+
 @pytest.fixture(scope="session")
 def openfeature_client(pytestconfig: pytest.Config) -> OpenFeatureClient:
     """Session-scoped OpenFeature client sharing the plugin's provider/domain."""
@@ -292,6 +294,7 @@ def openfeature_client(pytestconfig: pytest.Config) -> OpenFeatureClient:
 # ---------------------------------------------------------------------------
 # Cleanup
 # ---------------------------------------------------------------------------
+
 
 def pytest_unconfigure(config: pytest.Config) -> None:
     del config

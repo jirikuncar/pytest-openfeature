@@ -34,9 +34,7 @@ class TrackedOption:
     pytest_default: Any  # default known to pytest, for fallback
 
 
-def discover_options(
-    config: pytest.Config, settings: PluginSettings
-) -> dict[str, TrackedOption]:
+def discover_options(config: pytest.Config, settings: PluginSettings) -> dict[str, TrackedOption]:
     """Build the dest -> TrackedOption map this plugin should resolve."""
 
     parser = config._parser  # type: ignore[attr-defined]
@@ -99,9 +97,7 @@ def discover_options(
     return tracked
 
 
-def _resolve_flag_key(
-    dest: str, inverse_flags: dict[str, str], auto_resolve: bool
-) -> str | None:
+def _resolve_flag_key(dest: str, inverse_flags: dict[str, str], auto_resolve: bool) -> str | None:
     """Return the OF flag key for this dest, or None to skip it."""
     if dest in inverse_flags:
         return inverse_flags[dest]
@@ -241,8 +237,8 @@ def _write_ini(config: pytest.Config, dest: str, value: Any) -> None:
 
 
 def _is_flag_not_found(error_code: Any) -> bool:
-    code_str = getattr(error_code, "value", error_code)
-    return str(code_str) == "FLAG_NOT_FOUND"
+    code_str = str(getattr(error_code, "value", error_code))
+    return code_str == "FLAG_NOT_FOUND"
 
 
 def _is_default_reason(reason: Any) -> bool:

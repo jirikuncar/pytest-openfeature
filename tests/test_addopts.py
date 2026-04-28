@@ -23,8 +23,7 @@ def pytest_openfeature_provider(config):
 def test_addopts_disabled_by_default(pytester: pytest.Pytester):
     """Without override_addopts, the early phase doesn't run."""
     pytester.makeconftest(
-        _ADDOPTS_CONFTEST_TEMPLATE
-        % dict(addopts="['--seed=42']", seed=10, label="'flagged'")
+        _ADDOPTS_CONFTEST_TEMPLATE % dict(addopts="['--seed=42']", seed=10, label="'flagged'")
     )
     pytester.makepyfile(
         """
@@ -45,8 +44,7 @@ def test_override_addopts_injects_tokens(pytester: pytest.Pytester):
         """
     )
     pytester.makeconftest(
-        _ADDOPTS_CONFTEST_TEMPLATE
-        % dict(addopts="['--seed=42']", seed=10, label="'flagged'")
+        _ADDOPTS_CONFTEST_TEMPLATE % dict(addopts="['--seed=42']", seed=10, label="'flagged'")
     )
     pytester.makepyfile(
         """
@@ -71,8 +69,7 @@ def test_local_cli_still_overrides_injected_addopts(pytester: pytest.Pytester):
         """
     )
     pytester.makeconftest(
-        _ADDOPTS_CONFTEST_TEMPLATE
-        % dict(addopts="['--seed=42']", seed=10, label="'flagged'")
+        _ADDOPTS_CONFTEST_TEMPLATE % dict(addopts="['--seed=42']", seed=10, label="'flagged'")
     )
     pytester.makepyfile(
         """
@@ -94,8 +91,7 @@ def test_addopts_merge_prepend(pytester: pytest.Pytester):
         """
     )
     pytester.makeconftest(
-        _ADDOPTS_CONFTEST_TEMPLATE
-        % dict(addopts="['--seed=42']", seed=10, label="'flagged'")
+        _ADDOPTS_CONFTEST_TEMPLATE % dict(addopts="['--seed=42']", seed=10, label="'flagged'")
     )
     pytester.makepyfile(
         """

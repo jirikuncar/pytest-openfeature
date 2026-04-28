@@ -13,7 +13,12 @@ pytest_plugins = ["pytester"]
 @pytest.fixture(autouse=True)
 def _reset_openfeature_global_state():
     """Each test gets a clean OpenFeature global registry."""
+    _clear_openfeature()
     yield
+    _clear_openfeature()
+
+
+def _clear_openfeature():
     with contextlib.suppress(Exception):
         api.shutdown()
     with contextlib.suppress(Exception):

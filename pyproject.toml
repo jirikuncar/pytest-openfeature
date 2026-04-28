@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "pytest-openfeature"
-version = "0.1.0"
+version = "0.1.1"
 description = "Drive pytest configuration from an OpenFeature provider."
 readme = "README.md"
 license = "MIT"
@@ -49,6 +49,8 @@ dev = [
     "pytest-xdist>=3.0",
     "openfeature-sdk>=0.7",
     "ruff>=0.6",
+    "openfeature-provider-ofrep>=0.2.0",
+    "pytest-randomly>=4.1.0",
 ]
 
 [tool.uv.build-backend]
