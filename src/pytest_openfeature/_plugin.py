@@ -133,9 +133,11 @@ def pytest_load_initial_conftests(
 
 def _resolve_injected_dests(config: pytest.Config, long_options: set[str]) -> set[str]:
     """Map ``--foo-bar`` style names to dests so the main phase can skip them."""
+    from pytest_openfeature._resolution import _all_option_groups
+
     parser = config._parser  # type: ignore[attr-defined]
     dests: set[str] = set()
-    for group in parser._groups:  # type: ignore[attr-defined]
+    for group in _all_option_groups(parser):
         for opt in group.options:
             for name in opt.names():
                 if name in long_options:

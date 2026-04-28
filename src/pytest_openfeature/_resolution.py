@@ -34,6 +34,15 @@ class TrackedOption:
     pytest_default: Any  # default known to pytest, for fallback
 
 
+def _all_option_groups(parser: Any) -> list[Any]:
+    """Return all option groups, including the anonymous group on pytest < 9."""
+    groups = list(parser._groups)  # type: ignore[attr-defined]
+    anon = getattr(parser, "_anonymous", None)
+    if anon is not None and anon not in groups:
+        groups.append(anon)
+    return groups
+
+
 def discover_options(config: pytest.Config, settings: PluginSettings) -> dict[str, TrackedOption]:
     """Build the dest -> TrackedOption map this plugin should resolve."""
 
@@ -60,7 +69,7 @@ def discover_options(config: pytest.Config, settings: PluginSettings) -> dict[st
         )
 
     seen_cli_dests: set[str] = set()
-    for group in parser._groups:  # type: ignore[attr-defined]
+    for group in _all_option_groups(parser):
         for opt in group.options:
             dest = getattr(opt, "dest", None)
             if not dest or dest in seen_cli_dests:
@@ -120,7 +129,7 @@ def detect_explicit(config: pytest.Config, dests: set[str]) -> set[str]:
     explicit: set[str] = set()
     parser = config._parser  # type: ignore[attr-defined]
     long_option_to_dest: dict[str, str] = {}
-    for group in parser._groups:  # type: ignore[attr-defined]
+    for group in _all_option_groups(parser):
         for opt in group.options:
             dest = getattr(opt, "dest", None)
             if not dest:
