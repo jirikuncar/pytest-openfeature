@@ -7,7 +7,6 @@ updates:
     groups:
       actions:
         patterns: ["*"]
-        minimum-release-age: "7 days"
 
   - package-ecosystem: pip
     directory: /
@@ -16,4 +15,3 @@ updates:
     groups:
       python-deps:
         patterns: ["*"]
-        minimum-release-age: "7 days"
