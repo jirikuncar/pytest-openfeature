@@ -1,14 +1,15 @@
 [build-system]
-requires = ["hatchling>=1.26"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
 
 [project]
 name = "pytest-openfeature"
+version = "0.1.0"
 description = "Drive pytest configuration from an OpenFeature provider."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 authors = [
     { name = "Jiri Kuncar" },
 ]
@@ -17,22 +18,19 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Framework :: Pytest",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Software Development :: Testing",
 ]
 dependencies = [
     "pytest>=8.0",
     "openfeature-sdk>=0.7",
 ]
-dynamic = ["version"]
 
 [project.optional-dependencies]
 xdist = ["pytest-xdist>=3.0"]
@@ -53,19 +51,10 @@ dev = [
     "ruff>=0.6",
 ]
 
-[tool.hatch.version]
-path = "src/pytest_openfeature/__init__.py"
-
-[tool.hatch.build.targets.sdist]
-include = [
-    "/src",
-    "/tests",
-    "/README.md",
-    "/LICENSE",
-]
-
-[tool.hatch.build.targets.wheel]
-packages = ["src/pytest_openfeature"]
+[tool.uv.build-backend]
+module-name = "pytest_openfeature"
+module-root = "src"
+source-include = ["tests/**", "DESIGN.md"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
@@ -75,7 +64,7 @@ xfail_strict = true
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = [
